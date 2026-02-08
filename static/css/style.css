@@ -1,0 +1,191 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-body {
+    background: linear-gradient(135deg, #1e1e1e, #000000);
+}
+
+.login-container {
+    background-color: #1e1e1e;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.login-container input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #333;
+    background-color: #2c2c2c;
+    color: white;
+    margin-bottom: 10px;
+    width: 200px;
+}
+
+.login-container button {
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+}
+
+.emergency-btn {
+    background-color: #dc3545;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.chat-container {
+    display: flex;
+    width: 90%;
+    height: 90vh;
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar {
+    width: 25%;
+    background-color: #252525;
+    border-right: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-profile {
+    padding: 20px;
+    background-color: #2c2c2c;
+    border-bottom: 1px solid #333;
+}
+
+.users-list {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.user-item {
+    padding: 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #333;
+}
+
+.user-item:hover,
+.user-item.active {
+    background-color: #333;
+}
+
+.chat-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    padding: 15px;
+    background-color: #2c2c2c;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.messages {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    padding: 10px 15px;
+    border-radius: 20px;
+    max-width: 60%;
+}
+
+.message.sent {
+    background-color: #007bff;
+    align-self: flex-end;
+}
+
+.message.received {
+    background-color: #333;
+    align-self: flex-start;
+}
+
+.input-area {
+    padding: 20px;
+    border-top: 1px solid #333;
+    display: flex;
+    gap: 10px;
+}
+
+.input-area input {
+    flex-grow: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #333;
+    background-color: #2c2c2c;
+    color: white;
+}
+
+.input-area button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.modal-content {
+    background-color: #2c2c2c;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 300px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.call-actions button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+}
+
+.btn-accept {
+    background-color: #28a745;
+}
+
+.btn-reject {
+    background-color: #dc3545;
+}

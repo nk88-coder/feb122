@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - {{ username }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="chat-container">
+        <div class="sidebar">
+            <div class="user-profile">
+                <h3>{{ username }}</h3>
+            </div>
+            <div class="users-list" id="users-list">
+                <!-- Users will be populated here -->
+            </div>
+        </div>
+        <div class="chat-area">
+            <div class="chat-header" id="chat-header">
+                <div>
+                    <span id="chat-with">Select a user to chat</span>
+                    <button id="call-btn" style="display: none;" onclick="initiateCall()">Call</button>
+                </div>
+                <button onclick="logout()" style="background-color: #dc3545;">Logout</button>
+            </div>
+            <div class="messages" id="messages">
+                <!-- Messages will appear here -->
+            </div>
+            <div class="input-area">
+                <input type="text" id="message-input" placeholder="Type a message..." disabled>
+                <button id="send-btn" onclick="sendMessage()" disabled>Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call Modal -->
+    <div id="call-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="call-status">Incoming Call...</h2>
+            <p id="caller-name"></p>
+            <div class="call-actions">
+                <button onclick="answerCall()" class="btn-accept">Answer</button>
+                <button onclick="rejectCall()" class="btn-reject">Reject</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
