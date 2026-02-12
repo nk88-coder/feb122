@@ -71,11 +71,11 @@ def send_message(sender, receiver, content):
 def get_messages(user1, user2):
     conn = sqlite3.connect(DB_NAME)
     c = conn.cursor()
-    c.execute('''SELECT sender_name, content, timestamp FROM messages 
+    c.execute('''SELECT id, sender_name, content, timestamp FROM messages 
                  WHERE (sender_name = ? AND receiver_name = ?) 
                  OR (sender_name = ? AND receiver_name = ?) 
                  ORDER BY timestamp ASC''', (user1, user2, user2, user1))
-    messages = [{'sender': row[0], 'content': row[1], 'timestamp': row[2]} for row in c.fetchall()]
+    messages = [{'id': row[0], 'sender': row[1], 'content': row[2], 'timestamp': row[3]} for row in c.fetchall()]
     conn.close()
     return messages
 
